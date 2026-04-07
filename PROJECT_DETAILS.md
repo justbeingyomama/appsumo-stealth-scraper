@@ -1,15 +1,20 @@
 # Project Origin & Details
 
-## Why I Built This
-This tool was born out of necessity. A good friend of mine was preparing to launch a campaign on AppSumo and wanted to do deep market research on their competitors who had previously launched similar campaigns. We needed to analyze what real users were saying: what features they loved, what bugs frustrated them, and what questions they consistently asked the founders prior to purchasing.
+## The Story
 
-I initially tried to pull the data programmatically, but quickly hit a brick wall. AppSumo uses aggressive WAF protections like Cloudflare. Standard scraping bots and scripts are instantly hit with a `403 Forbidden` error or get stuck in endless CAPTCHA loops.
+I just scraped 750+ AppSumo reviews across multiple companies. No blocks. No 403 errors. Clean structured data.
 
-To actually get the data we needed, I engineered a scraper that routes through the Chrome DevTools Protocol (CDP) via `DrissionPage`. This entirely bypassed the bot-detection flags, allowing the scraper to negotiate the page exactly like a human user. 
+Here's the thing — AppSumo is protected by Cloudflare, so traditional scrapers get shut down immediately. I built a scraper with Antigravity that gets around that, and it worked.
 
-**The result?** A flawless, unblocked scrape that successfully returned over 750 unique reviews and Q&A interactions across their competitors' campaigns.
+Why did I build this? A friend is running an AppSumo campaign soon and wanted to analyze reviews from similar companies before launch — what customers love, what they complain about, pricing sentiment, feature requests. The kind of intel that can shape your whole go-to-market.
 
-I am open-sourcing this template so that any founder prepping for an AppSumo launch can easily conduct the same level of competitor research. 
+The scraper pulls all public reviews from any AppSumo product page. 750 results and counting.
+
+If you're running (or planning) an AppSumo campaign and want to do competitive research before you go live — I'm sharing the template.
+
+All you need to do is plug in the AppSumo URLs of the companies you want to research. That's it.
+
+*(Drop a comment or DM me and I'll send it over! 👇)*
 
 ---
 
