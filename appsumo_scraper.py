@@ -8,19 +8,11 @@ from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 # (Chrome DevTools Protocol) bypassing standard Selenium bot-checks.
 from DrissionPage import ChromiumPage, ChromiumOptions
 
+# Insert the product slugs of the AppSumo campaigns you want to research here.
+# You can find the slug in the AppSumo URL: https://appsumo.com/products/<SLUG>/
 PRODUCTS = [
-    "xinterview",
-    "hirevire",
-    "qpage-2020",
-    "cvviz-ats",
-    "gohire",
-    "recooty",
-    "vidbites-video-pre-screening-for-recruiting-and-hiring",
-    "interviewerai-video-interview-software-plus-exclusive",
-    "tapflow",
-    "petrova-ai",
-    "easyjobs",
-    "pyjamahr",
+    "example-competitor-slug-1",
+    "example-competitor-slug-2",
 ]
 
 BASE = "https://appsumo.com/products"
