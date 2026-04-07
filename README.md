@@ -42,5 +42,47 @@ The resulting `appsumo_reviews_questions_final.xlsx` file contains 3 tabs:
 2. **Questions:** Asker ID, Date, Question Body, Answer Body.
 3. **Summary:** Aggregate count of reviews and questions scraped per product.
 
+## Personal Learning Notes
+
+1. **Defeating anti-bot protections in scraping**
+
+I learned why requests often gets blocked by modern sites.
+
+_**Tools like Cloudflare can detect traditional scraper behavior fast and return 403 Forbidden. A better workaround was using DrissionPage with Chrome DevTools Protocol (CDP)**._
+
+Since it controls a real Chrome browser instead of behaving like a basic bot script, it blends in far better and can bypass some anti-bot protections more reliably than older automation approaches.
+**
+
+I also learned a practical reliability lesson here: when a script runs long loops over the network, save progress incrementally, writing updates into a WIP.xlsx backup file during the run is much safer than waiting until the end and losing everything from one crash.
+
+2. **Rapid prototyping and deployment**
+
+I learned that _**static apps can be deployed very quickly from the terminal using Surge**._
+
+_npx surge ./dist_
+
+_**One catch: Surge’s default random domain names can collide with older existing projects.**_
+
+The safer habit is to always set a custom domain explicitly.
+
+_npx surge ./dist --domain your-project-name.surge.sh_
+
+That gives a clean deployment target and avoids weird naming conflicts.
+
+3. **Git and GitHub architecture**
+
+I reinforced a simple but important mental model: _**a GitHub repository is just the remote version of a local project folder. git push sends local files into that remote repo.**_
+
+I also learned why initial repo setup matters. If I create a GitHub repo with a README or .gitignore already added on GitHub, that creates a separate starting history. Then when I try to push my local project, Git may block it because the histories don’t match. If the project already exists locally, the clean move is to create the GitHub repo empty.
+
+_**Another practical lesson: GitHub no longer allows normal account passwords for terminal authentication. For CLI access, I need to generate and use a Personal Access Token (PAT) instead.**_
+
+Core takeaway
+
+The bigger pattern from today was this: understand the failure point, find the architectural reason behind it, and build the safer workflow next time.
+
+
+
 ---
 *Disclaimer: This repository is strictly for educational purposes and data analysis. Please respect AppSumo's Terms of Service and utilize polite delays between requests.*
+
